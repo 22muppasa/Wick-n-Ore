@@ -2,11 +2,10 @@ import "./Module1.css";
 import TypedText from "./TypedText";
 import { motion } from "framer-motion";
 import Background from "../assets/background.png";
-import React, { useState, useEffect } from 'react';
 
 function Module1() {
   const handleReserveClick = () => {
-    window.open("https://www.exploretock.com/wicknorekitchentap/", "_blank");
+    window.open("https://www.exploretock.com/wicknorekitchentap/", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -32,8 +31,7 @@ function Module1() {
             }}
             id="module1Text"
           >
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Gather around the table for burgers, sandwiches and a drink from the tap.
           </motion.h4>
           <motion.button
             initial={{ opacity: 0, y: 75 }} // initial state: opacity 0 and slightly lower
