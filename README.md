@@ -2,6 +2,10 @@
 
 A React website concept exploring restaurant branding through parallax, motion, typed text, and image-led sections.
 
+[Explore the concept](https://wick-n-ore-five.vercel.app/) · [Page composition](src/App.jsx)
+
+[![Wick n’ Ore home page](wick.jpg)](https://wick-n-ore-five.vercel.app/)
+
 ## Features
 
 - Component-based landing page with navigation and three main content sections.
