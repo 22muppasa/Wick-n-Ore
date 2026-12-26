@@ -2,9 +2,9 @@
 
 A React website concept exploring restaurant branding through parallax, motion, typed text, and image-led sections.
 
-[Explore the concept](https://wick-n-ore-five.vercel.app/) · [Page composition](src/App.jsx)
+[Explore the concept](https://22muppasa.github.io/Wick-n-Ore/) · [Page composition](src/App.jsx)
 
-[![Wick n’ Ore home page](wick.jpg)](https://wick-n-ore-five.vercel.app/)
+[![Wick n’ Ore home page](wick.jpg)](https://22muppasa.github.io/Wick-n-Ore/)
 
 ## Features
 
