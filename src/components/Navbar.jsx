@@ -1,77 +1,58 @@
-import "./Navbar.css";
+import { useEffect, useRef, useState } from "react";
 import Logo from "../assets/logo.jpg";
-import { motion } from "framer-motion";
-import React, { useState, useEffect } from "react";
-function Navbar() {
-  const handleReserveClick = () => { window.open("https://www.exploretock.com/wicknorekitchentap/", "_blank"); };
-  const handleGiftClick = () => { window.open("https://app.tableup.com/r/3153/home/giftcards", "_blank"); };
-  const handleCarryClick = () => { window.open("https://order.tbdine.com/pickup/41432/menu", "_blank"); };
-  const handleRewardsClick = () => { window.open("https://tbdine.b2clogin.com/tbdine.onmicrosoft.com/oauth2/v2.0/authorize?p=b2c_1a_signup_signin&redirect_uri=https%3A%2F%2Fproduction.tableup.com%2Floyalty-service%2Fuser%2Fsso%2Fauthorize&response_type=code&response_mode=query&client_id=07a928ae-677f-4921-85c2-691d33cbd09b&state=YtqHQEtkhjHAM6AgKXUbzokbLFrBXo3Y&nonce=mBrnIhOltfMJj5G1gpD5UbR1NdNdkX7W&scope=openid&x-client-SKU=passport-azure-ad&x-client-Ver=4.3.2", "_blank"); };
-  const[isOpen, setIsOpen] = useState(false);
-  let lastScrollTop = useState(0);
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+import { links } from "./links";
+import "./Navbar.css";
 
-  window.addEventListener("scroll", function () {
-    let scrollTop = document.documentElement.scrollTop;
-    var scrollPosition = window.scrollY;
-    if (scrollPosition >= 980) {
-      document.getElementById("navbarContainer").classList.add("lower");
-    } else {
-      document.getElementById("navbarContainer").classList.remove("lower");
-    }
-    if (scrollTop > lastScrollTop) {
-      // Scrolling down
-      document.getElementById("navbarContainer").classList.add("scrolled-down");
-    } else {
-      // Scrolling up
-      document
-        .getElementById("navbarContainer")
-        .classList.remove("scrolled-down");
-    }
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const header = useRef(null);
 
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-  });
+  useEffect(() => {
+    if (!open) return;
+    function onEscape(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    }
+    function outside(e) {
+      if (!header.current?.contains(e.target)) setOpen(false);
+    }
+    const desktop = matchMedia("(min-width: 961px)");
+    function reset() { setOpen(false); }
+    desktop.addEventListener("change", reset);
+    document.addEventListener("keydown", onEscape);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      desktop.removeEventListener("change", reset);
+      document.removeEventListener("keydown", onEscape);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
+
   return (
-    <>
-      <motion.div
-        initial={{ opacity: 0 }} // initial state: opacity 0 and slightly lower
-        animate={{ opacity: 1 }} // animate to: opacity 1 and original position
-        transition={{ duration: 1, delay: 1, ease: "easeOut" }}
-        id="navbarContainer"
-      >
-        <div id="nav1">
-  <img id="logo" src={Logo} alt="Logo" />
-</div>
-<div className="hamburger" onClick={toggleMenu}>
-  &#9776;
-</div>
-<div id="nav2" className={isOpen ? "open" : ""}>
-  <h5 onClick={handleRewardsClick}>Rewards</h5>
-  <h5 onClick={handleCarryClick}>Carryout</h5>
-  <h5 onClick={handleReserveClick}>Menu</h5>
-  <h5 onClick={handleGiftClick}>Gift Cards</h5>
-</div>
-
-        <div id="nav3">
-          <motion.button
-            whileHover={{
-              backgroundColor: "#FB8290",
-              transition: { duration: 0.2 },
-              scale: 1.1,
-              boxShadow: "0 0 8px rgba(255, 255, 255, 0.5)",
-              color: "#000",
-            }}
-            id="navButton"
-            onClick={handleReserveClick}
-          >     
-
-            Reserve
-          </motion.button>
-        </div>
-      </motion.div>
-    </>
+    <header ref={header} id="top">
+      <a href="#main" onClick={() => setOpen(false)} className="brand">
+        <img src={Logo} alt="Wick ’n Ore home" />
+      </a>
+      <button className="toggle" ref={toggle} aria-controls="nav" aria-expanded={open}
+        aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d={open ? "M4 4L20 20M20 4L4 20" : "M2 6H22M2 12H22M2 18H22"} stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </button>
+      <nav id="nav" aria-label="Restaurant" className={open ? "open" : ""} onClick={() => setOpen(false)}>
+        <a href={links.menu}>Menu</a>
+        <a href={links.drinks}>Drinks</a>
+        <a href={links.carryout}>Carryout</a>
+        <a href={links.rewards}>Rewards</a>
+        <a href={links.gifts}>Gift cards</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a href="#visit" className="button book" onClick={() => setOpen(false)}>Reservations</a>
+    </header>
   );
 }
-export default Navbar;

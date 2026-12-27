@@ -1,29 +1,12 @@
-* {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  margin: 0;
-  padding: 0;
-}
-body {
-  overflow-x: hidden;
-}
-h1 {
-  font-size: 6.25rem;
-}
-h2 {
-  font-size: 5rem;
-}
-h3 {
-  font-size: 2.5rem;
-}
-h4 {
-  font-size: 1.875rem;
-}
-h5 {
-  font-size: 1.563rem;
-}
-h6 {
-  font-size: 1.25rem;
-}
-p {
-  font-size: 1.063rem;
-}
+* { box-sizing: border-box; }
+:root { font-family: "Plus Jakarta Sans", sans-serif; background: #192827; color: #fffaf0; }
+body,h1,h2,p { margin: 0; }
+a { color: inherit; text-underline-offset: 5px; }
+a,button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #ffbd69; outline-offset: 5px; }
+.skip { position: absolute; z-index: 4; left: 1rem; top: -100px; padding: 1rem; background: #192827; }
+.skip:focus { top: 1rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: .95em 1.5em; min-height: 46px; background: #c9213b; color: white; border-radius: 32px; text-decoration: none; font-weight: 700; transition: background .2s,color .2s; }
+.button:hover { background: #ffdfd7; color: #512119; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }

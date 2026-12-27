@@ -1,61 +1,24 @@
-import "./Module1.css";
-import TypedText from "./TypedText";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Background from "../assets/background.png";
+import { links } from "./links";
+import "./Module1.css";
 
-function Module1() {
-  const handleReserveClick = () => {
-    window.open("https://www.exploretock.com/wicknorekitchentap/", "_blank", "noopener,noreferrer");
-  };
-
+export default function Hero() {
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 900], [0, 125]);
+  const reduced = useReducedMotion();
   return (
-    <>
-      <img id="module1Background" src={Background} alt="Background"></img>
-      <div id="gradientOverlay"></div>
-      <div id="module1Container">
-        <div id="module1Content">
-          <motion.div
-            initial={{ opacity: 0, y: 75 }} // initial state: opacity 0 and slightly lower
-            animate={{ opacity: 1, y: 0 }} // animate to: opacity 1 and original position
-            transition={{ duration: 1, delay: 0.5 }}
-            id="typed-text"
-          >
-            <TypedText />
-          </motion.div>
-          <motion.h4
-            initial={{ opacity: 0, y: 75 }} // initial state: opacity 0 and slightly lower
-            animate={{
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.75, delay: 0.75, ease: "easeInOut" },
-            }}
-            id="module1Text"
-          >
-            Gather around the table for burgers, sandwiches and a drink from the tap.
-          </motion.h4>
-          <motion.button
-            initial={{ opacity: 0, y: 75 }} // initial state: opacity 0 and slightly lower
-            animate={{
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.75, delay: 1.25, ease: "easeInOut" },
-            }} // animate to: opacity 1 and original position
-            whileHover={{
-              backgroundColor: "#FB8290",
-              transition: { duration: 0.2 },
-              scale: 1.1,
-              boxShadow: "0 0 8px rgba(255, 255, 255, 0.5)",
-              color: "#000",
-            }}
-            id="module1Button"
-            onClick={handleReserveClick}
-          >
-            Reserve Now
-          </motion.button>
+    <section className="hero" aria-labelledby="restaurant">
+      <motion.img src={Background} alt="" className="room" style={{ y: reduced ? 0 : y }} />
+      <div className="intro">
+        <p className="location">Vernon Hills, Illinois</p>
+        <h1 id="restaurant">Wick ’n Ore <em>Kitchen &amp; Tap</em></h1>
+        <p>Gather around the table for burgers, sandwiches and a drink from the tap.</p>
+        <div className="actions">
+          <a className="button" href={links.menu}>View menu</a>
+          <a className="button outline" href={links.carryout}>Order carryout</a>
         </div>
       </div>
-    </>
+    </section>
   );
 }
-
-export default Module1; 
